@@ -3,7 +3,7 @@ import './style/Signin.css'
 import axios from 'axios'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { Login } from '../features/usersLogin/userLoginSlice'
 
 const SignIn = () => {
@@ -22,11 +22,14 @@ const SignIn = () => {
         try {
             const response = await axios.post('http://localhost:2000/user/login', { loginName, password });
             if (response.status !== 200) {
-                throw new Error('password may be Wrong');
+                throw new Error('username or password may be Wrong');
             }
-            dispatch(Login(response.data[0].id));
-            navigate('/');
+            if(response.data){
+                dispatch(Login(response.data.userId.id));
+                navigate('/');
+            }
         } catch (error) {
+            console.log(error);
             alert('User does not exist, Create a account')
             navigate('/signup');
         }

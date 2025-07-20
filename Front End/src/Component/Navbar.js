@@ -1,46 +1,54 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import './style/Navbar.css';
 import './style/Fonts.css';
 import { IconButton } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { Link, redirect } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { LogOut } from '../features/usersLogin/userLoginSlice'; // Import your LogOut action
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import { updateCategory } from '../features/category/categorySlice';
 
 const Navbar = () => {
   const loginSelector = useSelector((state) => state.logger.value); // Adjust this based on your actual state structure
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  // Create a ref for the product section
+  const productSectionRef = useRef(null);
 
   const handleLogout = () => {
     dispatch(LogOut());
-    redirect('/');
+    navigate('/');
+  };
+
+  // Handle category click
+  const handleCategoryClick = (category) => {
+    dispatch(updateCategory(category));
+    // Scroll to product section smoothly when category is clicked
+    if (productSectionRef.current) {
+      productSectionRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <div className='Navbar d-flex flex-column justify-content-between bg-primary pb-3'>
       <div className="top py-2">
         <Link to='/'>
-          <h1 className='jersey-20-regular link'>Nova Cart</h1>
+          <h1 className='jersey-20-regular link'>NovaKart</h1>
         </Link>
-        <div className="searchBar d-flex">
-          <input className='SearchArea px-3 py-1 ubuntu-regular' type="text" placeholder='Search Product' />
-          <div className="search d-flex align-items-center justify-content-center">
-            <button className='btn searchIcon btn-success'><SearchIcon /></button>
-          </div>
-        </div>
       </div>
 
       <hr className='mt-1' />
 
       <div className="bottom d-flex justify-content-around">
         <div className="category ubuntu-regular">
-          <p>Home Appliance</p>
-          <p>Audio & Video</p>
-          <p>Refrigerator</p>
-          <p>Today's Deal</p>
-          <p>Gift Cards</p>
+          <p className='pointer' onClick={() => handleCategoryClick('Electronics')}>Electronics</p>
+          <p className='pointer' onClick={() => handleCategoryClick('Clothing')}>Clothing</p>
+          <p className='pointer' onClick={() => handleCategoryClick('Books')}>Books</p>
+          <p className='pointer' onClick={() => handleCategoryClick('Toys & Games')}>Toys & Games</p>
+          <p className='pointer' onClick={() => handleCategoryClick('Sports')}>Sports</p>
         </div>
 
         <div className="loginButton d-flex flex-row align-items-center">
@@ -62,9 +70,11 @@ const Navbar = () => {
               <button className='btn btn-success'>Sign Up</button>
             </Link>
           )}
-
         </div>
       </div>
+
+      {/* Reference for product section */}
+      <div ref={productSectionRef}></div>
     </div>
   );
 };

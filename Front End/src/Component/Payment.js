@@ -70,8 +70,7 @@ const Payment = () => {
         const RozarpayOptions = {
             description: 'Sample Razorpay demo',
             currency: 'USD',
-            amount: totalAmount * 100, // Multiply by 100 to convert to the smallest currency unit
-            // Add other options
+            amount: totalAmount * 100,
         };
 
         const successCallback = (paymentid) => {
@@ -89,7 +88,6 @@ const Payment = () => {
         key: 'rzp_test_tt6dvqmNZq4x73',
         currency: 'USD',
         amount: donateAmount * 100,
-        // Add other necessary options
     });
 
     const donateNow = () => {

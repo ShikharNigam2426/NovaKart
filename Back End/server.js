@@ -2,12 +2,17 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import cors from 'cors';
 import pg from 'pg';
+import bcrypt from 'bcrypt';
+
 
 const app = express();
 const port = 2000;
 
+// app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(cors());
+
+const saltRounds = 10;
 
 const db = new pg.Client({
   user: 'postgres',
@@ -21,32 +26,57 @@ db.connect();
 
 app.post('/user/signup', async (req, res) => {
   const { fullName, password } = req.body;
+
   try {
-    // Storing the user name and password in the users table in nova database
-    let result = await db.query('INSERT INTO users(user_name, user_password) VALUES($1, $2) returning user_name', [fullName, password]);
-    res.status(200).send('<h1>Sign up Done</h1>');
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ err: error.message });
+    const hash = await bcrypt.hash(password, saltRounds);
+    const result = await db.query('INSERT INTO users (user_name, user_password) VALUES ($1, $2) RETURNING *', [fullName, hash]);
+    console.log(result.rows[0]);
+    res.status(201).json({ message: 'User created successfully', user: result.rows[0] });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'An error occurred during signup' });
   }
 });
+
 
 app.post('/user/login', async (req, res) => {
   const { loginName, password } = req.body;
   try {
-    let result = await db.query('select id, user_name, user_password from users where user_name = $1 and user_password = $2', [loginName, password]);
-    if (result.rowCount == 0) {
+    const dbResult = await db.query(
+      'SELECT * FROM users WHERE user_name = ($1)',
+      [loginName]
+    );
+
+    if (dbResult.rowCount === 0) {
       throw new Error('User does not exist');
     }
-    res.status(200).send(result.rows);
+
+    const checkPass = dbResult.rows[0].user_password;
+    console.log('Password is: ' + checkPass);
+
+    bcrypt.compare(password, checkPass, (err, result) => {
+      if (err) {
+        console.log(err);
+        throw new Error('Error comparing passwords');
+      }
+
+      if (result) {
+        const userId = dbResult.rows[0];
+        console.log(result);
+        res.cookie('name', userId.user_name);
+        res.status(200).json({ userId }); // Send userId in the response body
+      } else {
+        throw new Error('User not found');
+      }
+    });
   } catch (error) {
     console.log(error.message);
     res.status(500).send('<h1>Login Failed</h1>');
   }
-})
+});
+
 
 // This is used to ADD item to the cart table
-
 app.post('/user/cart/add', async (req, res) => {
   const { proDesc, userId, ItemCount } = req.body;
   try {
@@ -94,7 +124,7 @@ app.delete('/user/cartitem/delete', async (req, res) => {
 
   try {
     const result = await db.query('DELETE FROM cart WHERE pro_id = $1 AND user_id = $2', [itemId, userId]);
-    
+
     if (result.rowCount > 0) {
       console.log(result);
       res.status(200).json({ message: 'Item removed from cart' });
@@ -113,7 +143,7 @@ app.get('/getcheckoutprice', async (req, res) => {
   const { userId } = req.query;
   try {
     const result = await db.query('SELECT pro_price FROM cart WHERE user_id = $1', [userId]);
-    res.status(200).send(result.rows); 
+    res.status(200).send(result.rows);
   } catch (error) {
     console.error('Error executing query:', error);
     res.status(500).send('Error retrieving checkout price'); // Handle errors appropriately
