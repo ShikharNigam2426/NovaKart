@@ -44,11 +44,11 @@ const Navbar = () => {
 
       <div className="bottom d-flex justify-content-around">
         <div className="category ubuntu-regular">
-          <p className='pointer' onClick={() => handleCategoryClick('Electronics')}>Electronics</p>
-          <p className='pointer' onClick={() => handleCategoryClick('Clothing')}>Clothing</p>
-          <p className='pointer' onClick={() => handleCategoryClick('Books')}>Books</p>
-          <p className='pointer' onClick={() => handleCategoryClick('Toys & Games')}>Toys & Games</p>
-          <p className='pointer' onClick={() => handleCategoryClick('Sports')}>Sports</p>
+          <b className='pointer tabColor' onClick={() => handleCategoryClick('Electronics')}>Electronics</b>
+          <b className='pointer tabColor' onClick={() => handleCategoryClick('Clothing')}>Clothing</b>
+          <b className='pointer tabColor' onClick={() => handleCategoryClick('Books')}>Books</b>
+          <b className='pointer tabColor' onClick={() => handleCategoryClick('Toys & Games')}>Toys & Games</b>
+          <b className='pointer tabColor' onClick={() => handleCategoryClick('Sports')}>Sports</b>
         </div>
 
         <div className="loginButton d-flex flex-row align-items-center">

@@ -23,7 +23,7 @@ const Carousel = () => {
                     <img className='featureImg' src="./images/truck.png" alt="" data-aos="fade-right"/>
                     <div className="d-flex flex-column FeatureTypeContent">
                         <p className='FeatureHeading'><b>Free Shipping</b></p>
-                        <p className="secondary">On order of 500 or more</p>
+                        <p className="secondary">On order of <b>500 or more</b></p>
                     </div>
                 </div>
 
@@ -32,14 +32,14 @@ const Carousel = () => {
                     <div className="d-flex flex-column FeatureTypeContent">
                         <p className='FeatureHeading'><b>
                             Satisfied or return</b></p>
-                        <p className="secondary">Easy 30-day return policy</p>
+                        <p className="secondary">Easy <b>7-day</b> return policy</p>
                     </div>
                 </div>
                 <div className="paymentSecurity featureContent d-flex px-5 align-items-center">
                     <img className='featureImg' src="./images/security.png" alt="" data-aos="fade-left"/>
                     <div className="d-flex flex-column FeatureTypeContent">
                         <p className='FeatureHeading'><b>100% secure payments</b></p>
-                        <p className="secondary">Visa, Mastercard, Stripe, PayPal</p>
+                        <p className="secondary"><b>Visa, Mastercard, Stripe, PayPal</b></p>
                     </div>
                 </div>
             </div>
