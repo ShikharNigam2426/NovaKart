@@ -43,6 +43,14 @@ p{
     color: white;
 }
 
+.tabColor{
+    transition: all 0.3s ease;
+}
+
+.tabColor:hover{
+    color: black;
+}
+
 .pointer{
     cursor: pointer;
 }

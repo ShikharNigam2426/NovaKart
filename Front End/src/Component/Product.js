@@ -50,7 +50,7 @@ const Product = () => {
   return (
     <div className="proSection py-2 px-2" ref={productSectionRef}>
       <div className="topDeals d-flex align-items-center justify-content-between mb-4">
-        <h2 className="px-3 my-3 mx-0">Today's Best Deal</h2>
+        <h2 className="px-3 my-3 mx-0">Today's Best Deals</h2>
         <select
           className="form-select"
           style={{ 'width': '25%' }}
@@ -83,7 +83,7 @@ const Product = () => {
                     <p className="proTitle my-2 card-title">{product.pro_name}</p>
                     <p className="proDesc card-text mb-2">{product.pro_desc}</p>
                     <div>{rating}</div>
-                    <div className="proPrice card-text my-2">${product.pro_price}</div>
+                    <div className="proPrice card-text my-2"><b>${product.pro_price}</b></div>
                   </div>
                 </Link>
               </div>
